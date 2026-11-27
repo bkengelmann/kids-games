@@ -493,7 +493,7 @@ R.count=function(){
   s+=critter('mama',200,470,1.7,{cls:'bob'});
   const n=sub.n||0;
   if(n){ const xs=spread(n,200,n>2?52:70); xs.forEach((x,i)=>{ s+=babyBundle({color:i%BLANKETS.length},x,446,n>2?.7:.85,{hidden:true,cls:'popin',delay:i*.12}); }); }
-  else s+=heart(200,320,30,'#FF7FA8');
+  else s+=heart(200,404,24,'#FF7FA8');
   stage.innerHTML=svg(s,'#FFEBEF');
   const lab=['One baby','Twins','Triplets','Four babies'];
   panel.innerHTML=`<h2>How many babies?</h2><div class="grid two">${[1,2,3,4].map(k=>`<button class="btn big ${n===k?'on':''}" data-act="count" data-n="${k}">${lab[k-1]}<span style="font-size:15px;opacity:.7">&nbsp;${k}</span></button>`).join('')}</div>
