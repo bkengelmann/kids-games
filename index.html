@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let's Play!</title>
+<meta name="description" content="Seven easy, fun games for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fff6e6; --ink:#3b2a1e; --muted:#7a6250;
+  --font:"Baloo 2",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font);
+  background-image:radial-gradient(circle at 12% 8%,#ffe2b8 0 90px,transparent 91px),radial-gradient(circle at 92% 18%,#ffd6d6 0 70px,transparent 71px),radial-gradient(circle at 80% 96%,#d8f0d0 0 110px,transparent 111px);
+  background-attachment:fixed}
+main{max-width:760px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(40px,11vw,60px);line-height:1;font-weight:800;letter-spacing:.5px}
+h1 span{display:inline-block}
+.sub{margin:8px 0 20px;text-align:center;font-size:20px;color:var(--muted);font-weight:700}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.tile{display:flex;align-items:center;gap:14px;min-height:104px;padding:14px 16px;border-radius:26px;text-decoration:none;color:#fff;
+  background:var(--c);box-shadow:0 6px 0 var(--d),0 10px 18px rgba(60,30,10,.18);transition:transform .08s ease,box-shadow .08s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d),0 4px 10px rgba(60,30,10,.18)}
+.tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.icon{flex:none;width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:44px;line-height:1}
+.name{display:block;font-size:26px;font-weight:800;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.what{display:block;margin-top:4px;font-size:17px;font-weight:700;line-height:1.2;opacity:.95}
+.go{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:26px;font-weight:800}
+footer{margin-top:22px;text-align:center;color:var(--muted);font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Let's</span> <span>Play!</span></h1>
+  <p class="sub">Tap a game to start</p>
+  <ul class="grid">
+    <li><a class="tile" style="--c:#d2622a;--d:#a4461a" href="games/gobbles-kitchen.html">
+      <span class="icon" aria-hidden="true">🦃</span>
+      <span><span class="name">Gobble's Kitchen</span><span class="what">Make a Thanksgiving feast</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a class="tile" style="--c:#4f9a4a;--d:#357033" href="games/bramblewood.html">
+      <span class="icon" aria-hidden="true">🦊</span>
+      <span><span class="name">Bramblewood Cottage</span><span class="what">Fix up the house and dress up friends</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a class="tile" style="--c:#d9488f;--d:#a82f6b" href="games/color-pop.html">
+      <span class="icon" aria-hidden="true">🖍️</span>
+      <span><span class="name">Color Pop</span><span class="what">Color by number pictures</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a class="tile" style="--c:#2f8f8a;--d:#1f6662" href="games/treasure-trail.html">
+      <span class="icon" aria-hidden="true">🗺️</span>
+      <span><span class="name">Treasure Trail</span><span class="what">First grade games on a treasure map</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a class="tile" style="--c:#3e7fd1;--d:#295ea3" href="games/meadow-math.html">
+      <span class="icon" aria-hidden="true">🐝</span>
+      <span><span class="name">Meadow Math</span><span class="what">Counting and adding games</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a class="tile" style="--c:#6a43b0;--d:#4b2e82" href="games/pumpkin-bowl.html">
+      <span class="icon" aria-hidden="true">🏈</span>
+      <span><span class="name">Pumpkin Bowl</span><span class="what">Super easy football</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a class="tile" style="--c:#b46f1c;--d:#86500f" href="games/honeypaw-baby.html">
+      <span class="icon" aria-hidden="true">🍼</span>
+      <span><span class="name">Honeypaw Baby Party</span><span class="what">Throw a party for the new babies</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+  </ul>
+  <footer>Games save on this phone. Use the back button to come back here.</footer>
+</main>
+</body>
+</html>
