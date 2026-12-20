@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="assets/kit.css">
+<script src="assets/kit.js"></script>
 <style>
 :root{
   --bg:#fff6e6; --ink:#3b2a1e; --muted:#7a6250;
@@ -54,6 +55,14 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .badge svg{width:18px;height:18px}
 .ribbon{position:absolute;top:-11px;left:18px;height:26px;padding:0 10px;border-radius:13px;background:#fff;color:var(--ink);border:3px solid var(--ink);
   font-size:14px;font-weight:800;line-height:20px}
+.voice{margin:26px auto 0;max-width:520px;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);padding:12px 14px 14px}
+.voice h2{margin:0 0 2px;font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px}
+.voice p{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--muted);line-height:1.25}
+.vrow{display:flex;gap:10px;align-items:stretch}
+.vrow select{flex:1;min-width:0;min-height:52px;border-radius:16px;border:3px solid var(--ink);background:#fff6e6;color:var(--ink);font:700 18px var(--font);padding:0 12px;
+  -webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%233b2a1e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:22px;padding-right:38px}
+.vrow button{flex:none;min-height:52px;padding:0 16px;border-radius:16px;border:3px solid var(--ink);background:#ffd23f;color:var(--ink);font:800 18px var(--font);box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+.vrow button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 footer{margin-top:22px;text-align:center;color:var(--muted);font-size:15px;font-weight:600}
 footer button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;padding:8px;cursor:pointer}
 
@@ -77,6 +86,11 @@ footer button{font:inherit;color:inherit;background:none;border:0;text-decoratio
     onerror="this.onerror=null;this.src='assets/logo.png'"></button>
   <p class="sub">Tap a game to start</p>
   <ul class="grid" id="grid"></ul>
+  <section class="voice" id="voiceBox">
+    <h2><span aria-hidden="true">🗣️</span> Game voice</h2>
+    <p>Pick the voice that reads the words out loud in every game.</p>
+    <div class="vrow"><select id="voiceSel" aria-label="Game voice"></select><button id="voiceTry">Hear it</button></div>
+  </section>
   <footer>Games save on this phone. Tap the <span aria-hidden="true">▦</span> button in any game to come back here.<br><button id="replay">Watch the intro again</button></footer>
 </main>
 
@@ -121,6 +135,20 @@ document.getElementById('grid').innerHTML=GAMES.map((g,i)=>{
     <span class="icon" aria-hidden="true">${g.icon}</span>
     <span><span class="name">${g.name}</span><span class="what">${g.what}</span></span>
     <span class="go" aria-hidden="true">›</span></a></li>`}).join('');
+
+/* ---------- game voice picker ---------- */
+const K=window.KidsKit,sel=document.getElementById('voiceSel');
+function fillVoices(){
+  if(!K||!K.hasTTS){document.getElementById('voiceBox').hidden=true;return}
+  const vs=K.voices(),saved=K.savedVoice();
+  if(!vs.length){sel.innerHTML='<option value="">Phone voice</option>';return}
+  sel.innerHTML=`<option value="">Best voice (${K.voiceLabel(vs[0]).split(' · ')[0]})</option>`+vs.slice(0,14).map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${v.name===saved?' selected':''}>${K.voiceLabel(v)}</option>`).join('');
+  if(saved&&!vs.some(v=>v.name===saved))sel.value='';
+}
+fillVoices();
+if(K&&K.hasTTS){try{speechSynthesis.addEventListener('voiceschanged',fillVoices)}catch(e){}setTimeout(fillVoices,800)}
+sel.addEventListener('change',()=>{K.setVoice(sel.value);K.sample("Hi! Let's play!")});
+document.getElementById('voiceTry').addEventListener('click',()=>K.sample("Hi! I'm the game voice. Let's play!"));
 
 /* ---------- intro: plays once per visit, any tap skips ---------- */
 const intro=document.getElementById('intro'),vid=document.getElementById('introVid'),note=document.getElementById('tapnote');
