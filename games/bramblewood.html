@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="../assets/kit.js" defer></script>
 <title>Bramblewood Cottage</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,7 +36,7 @@ svg{overflow:visible}
 .top{display:flex;align-items:center;gap:8px;background:var(--moss);color:#fff;z-index:5;
   padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .ttl{flex:1;min-width:0;line-height:1}
-.ttl h1{margin:0;font-size:clamp(21px,6vw,28px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl h1{margin:0;font-size:clamp(18px,5.3vw,28px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl .sub{display:block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#CDE8C9;margin-bottom:2px}
 .stars{display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 8px;border-radius:22px;border:3px solid #fff;background:var(--honey);color:var(--ink);font-size:20px;font-weight:800;flex:none}
 .stars svg{width:24px;height:24px}
@@ -78,7 +80,7 @@ svg{overflow:visible}
 .toolbar button svg{width:24px;height:24px}
 .toolbar .del{background:#FFE0E6;color:var(--berry)}
 .toolbar .dress{background:var(--lilac);color:#6A4DB0}
-.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:40;max-width:calc(100% - 32px);background:#fff;border:3px solid var(--ink);border-radius:18px;
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100% - 32px);background:#fff;border:3px solid var(--ink);border-radius:18px;
   padding:8px 16px;font-size:17px;font-weight:700;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.2);animation:toastIn .3s ease}
 @keyframes toastIn{from{transform:translate(-50%,-20px);opacity:0}}
 .plus{position:absolute;z-index:30;pointer-events:none;font-size:22px;font-weight:800;color:var(--honey);-webkit-text-stroke:1.5px var(--ink);animation:rise 1s ease-out forwards}
@@ -96,9 +98,9 @@ svg{overflow:visible}
 .strip{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:none;
   padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:2px}
 .strip::-webkit-scrollbar{display:none}
-.tile{flex:none;width:76px;height:88px;border-radius:16px;border:3px solid var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px 2px;position:relative}
-.tile svg{width:58px;height:54px}
-.tile b{font-size:12px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}
+.tile{flex:none;width:76px;height:96px;border-radius:16px;border:3px solid var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px 2px;position:relative}
+.tile svg{width:58px;height:52px;flex:none}
+.tile b{font-size:12px;font-weight:700;line-height:1.05;text-align:center;max-width:72px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile.locked svg{opacity:.45;filter:grayscale(.6)}
 .tile .lock{position:absolute;top:-4px;right:-4px;background:var(--honey);border:2px solid var(--ink);border-radius:12px;font-size:13px;font-weight:800;padding:0 6px;line-height:20px;display:flex;align-items:center;gap:2px}
 .tile .lock svg{width:12px;height:12px;opacity:1;filter:none}
@@ -164,7 +166,8 @@ svg{overflow:visible}
 
 <div id="app">
   <header class="top">
-    <div class="ttl"><span class="sub" id="roomName">Garden</span><h1>Bramblewood</h1></div>
+    <a class="kk-home kk-sm" href="../index.html" aria-label="All games"></a>
+    <div class="ttl"><span class="sub">Bramblewood</span><h1 id="roomName">Garden</h1></div>
     <button class="stars" id="stars" aria-label="Stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#fff" stroke="#3B2A20" stroke-width="2" stroke-linejoin="round"/></svg><b id="starN">3</b></button>
     <button class="iconbtn" id="soundBtn" aria-label="Sound"></button>
     <button class="iconbtn" id="resetBtn" aria-label="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>

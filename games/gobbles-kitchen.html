@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gobble's Kitchen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -76,7 +76,18 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .trash svg{width:44px;height:44px}
 .trash.hot{transform:scale(1.2);background:#FFD7D7;border-style:solid}
 
-.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6000;background:#fff;border:3px solid var(--ink);border-radius:18px;
+.order{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:10px;z-index:3000;display:flex;align-items:center;gap:4px;
+  background:#fff;border:4px solid var(--ink);border-radius:22px;padding:4px 10px 4px 4px;box-shadow:0 4px 0 var(--ink);max-width:calc(100% - 110px)}
+.order .who{width:46px;height:46px;flex:none}
+.order .want{position:relative;width:42px;height:42px;flex:none;border-radius:12px;background:var(--paper)}
+.order .want svg{width:100%;height:100%}
+.order .want.got{background:#DDF3D4}
+.order .want.got::after{content:"";position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2px solid var(--ink)}
+.order .ostars{display:flex;align-items:center;gap:2px;margin-left:4px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.order .ostars svg{width:22px;height:22px}
+.order.bump{animation:obump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes obump{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:6000;background:#fff;border:3px solid var(--ink);border-radius:18px;
   padding:8px 16px;font-size:18px;font-weight:600;max-width:calc(100% - 120px);text-align:center;box-shadow:0 4px 0 var(--ink);pointer-events:none;
   transition:opacity .25s, transform .25s}
 .toast[hidden]{display:block!important;opacity:0;transform:translate(-50%,-10px)}
@@ -147,11 +158,14 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 @keyframes squirt{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="../assets/kit.js" defer></script>
 </head>
 <body>
 
 <div id="app">
   <header class="top">
+    <a class="kk-home" href="../index.html" aria-label="All games"></a>
     <h1 id="roomName"><span class="sub">Gobble's Kitchen</span><span id="roomTitle">Kitchen</span></h1>
     <button class="iconbtn" id="menuBtn" aria-label="Menu">
       <svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.6"/></svg>
@@ -163,10 +177,11 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
     <div class="trash" id="trash" hidden aria-label="Trash">
       <svg viewBox="0 0 48 48"><path d="M10 14h28l-3 28a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" fill="#9AA9B2" stroke="#3A2316" stroke-width="3" stroke-linejoin="round"/><rect x="7" y="9" width="34" height="6" rx="3" fill="#C9D3DC" stroke="#3A2316" stroke-width="3"/><path d="M19 9V5h10v4" fill="none" stroke="#3A2316" stroke-width="3"/><path d="M19 21v17M29 21v17" stroke="#3A2316" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
+    <button class="order" id="order" aria-label="Gobble's order"></button>
     <div class="toast" id="toast" hidden></div>
     <div class="hint" id="hint" hidden>
       <svg class="gob" viewBox="0 0 200 200" id="hintGob"></svg>
-      <p>Tap <b>Cook</b> to make food. Drag it anywhere. Drop it on a room button to send it to another room!</p>
+      <p>Tap <b>Cook</b> to make what Gobble wants, then tap <b>Serve!</b> Drag food anywhere, or onto a room button to move it.</p>
       <button id="hintX" aria-label="Close tip">×</button>
     </div>
     <div class="fabs">
@@ -190,6 +205,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 (function(){
 "use strict";
 const O='stroke="#3A2316" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const STAR=`<svg viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15Z" fill="#F6B714" stroke="#3A2316" stroke-width="3" stroke-linejoin="round"/></svg>`;
 const S_=(v,b)=>`<svg viewBox="${v}">${b}</svg>`;
 
 /* ---------- item art (original drawings) ---------- */
@@ -336,7 +352,7 @@ const ROOMNAME={kitchen:'Kitchen',dining:'Dining Room',living:'Living Room',fort
 
 /* ---------- state ---------- */
 const KEY='gobblesKitchen.v1';
-function fresh(){return {room:'kitchen',n:4,z:4,sound:true,hint:true,items:[
+function fresh(){return {room:'kitchen',n:4,z:4,sound:true,hint:true,stars:0,order:null,items:[
   {id:1,t:'plate',room:'kitchen',x:.3,y:.56,z:1},
   {id:2,t:'cupcake',room:'kitchen',x:.6,y:.53,z:2},
   {id:3,t:'caprisun',room:'kitchen',x:.82,y:.55,z:3},
@@ -381,7 +397,7 @@ function render(){
     const el=els.get(it.id)||makeEl(it);const p=posOf(it,d);place(el,it,d,p.x,p.y);el.style.zIndex=Math.round(zOf(it)*10);
     const c=el.querySelector('.cream'),sp=el.querySelector('.spr');if(c)c.hidden=!it.cream;if(sp)sp.hidden=!it.spr;}
   for(const [id,el] of els)if(!here.has(id)){el.remove();els.delete(id);}
-  renderDoors();
+  renderDoors();renderOrder();
 }
 function drawRoom(anim){
   const r=ROOMS.find(r=>r.id===S.room);
@@ -450,7 +466,7 @@ $('doneBtn').addEventListener('click',()=>{$('drawer').hidden=true;sfx('tap');})
 
 function addItem(t){
   const d=dims();const used=S.items.filter(i=>i.room===S.room&&!i.on);
-  let x=.5,y=.3;for(let tries=0;tries<12;tries++){x=.18+Math.random()*.64;y=.16+Math.random()*.18;
+  let x=.5,y=.3;for(let tries=0;tries<12;tries++){x=.18+Math.random()*.64;y=.3+Math.random()*.16;
     if(!used.some(i=>Math.hypot((i.x-x)*d.w,(i.y-y)*d.h)<d.base*.8))break;}
   const it={id:++S.n,t,room:S.room,x,y,z:++S.z};S.items.push(it);save();render();
   const el=els.get(it.id);if(el){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),500);}
@@ -527,7 +543,8 @@ function endDrag(e){
   }else if(h&&h.type==='plate'){
     it.on=h.o.id;it.slot=firstSlot(h.o.id,it.id);sfx('plate');
   }else{
-    it.x=Math.min(.94,Math.max(.06,cx/d.w));it.y=Math.min(.9,Math.max(.1,cy/d.h));sfx('drop');
+    const maxY=Math.max(.5,(d.h-84-d.base*.35)/d.h);
+    it.x=Math.min(.94,Math.max(.06,cx/d.w));it.y=Math.min(maxY,Math.max(.1,cy/d.h));sfx('drop');
   }
   save();render();
 }
@@ -547,12 +564,36 @@ function squirt(target,kind){
   target.classList.remove('wiggle');void target.offsetWidth;target.classList.add('wiggle');setTimeout(()=>target.classList.remove('wiggle'),550);
 }
 
+/* ---------- Gobble's order ---------- */
+const ORDER_POOL={main:['mac','pizza','nuggets','turkey','potatoes','corn','roll'],treat:['cupcake','pie','cookie'],drink:['caprisun','propel','chocmilk','lemonade','fizz']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newOrder(){
+  const have=new Set(S.items.filter(i=>i.room===S.room).map(i=>i.t));
+  const p=k=>{const fresh=ORDER_POOL[k].filter(t=>!have.has(t));return pick(fresh.length?fresh:ORDER_POOL[k])};
+  const n=(S.stars||0)<3?2:3;const want=[p('main'),p('drink')];
+  if(n===3)want.splice(1,0,p('treat'));
+  S.order={want};save();
+}
+function orderStatus(){
+  if(!S.order)newOrder();
+  const here=S.items.filter(i=>i.room===S.room&&['food','drink'].includes(ITEMS[i.t].kind));const pool=here.map(i=>i.t);
+  return S.order.want.map(t=>{const k=pool.indexOf(t);if(k>=0){pool.splice(k,1);return true}return false});
+}
+function orderWords(){const w=S.order.want.map(t=>ITEMS[t].name.toLowerCase());return w.length>2?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w.join(' and ');}
+let lastGot=-1;
+function renderOrder(){
+  const st=orderStatus();const got=st.filter(Boolean).length;
+  $('order').innerHTML=`<svg class="who" viewBox="20 30 160 160">${gobble()}</svg>`+S.order.want.map((t,i)=>`<span class="want${st[i]?' got':''}">${ART[t]}</span>`).join('')+`<span class="ostars">${STAR}${S.stars||0}</span>`;
+  if(lastGot>=0&&got>lastGot){if(got===st.length){toast('Gobble\'s order is ready! Tap Serve!');sfx('plate')}}
+  lastGot=got;
+}
+$('order').addEventListener('click',()=>{sfx('tap');speak('Gobble wants '+orderWords()+'!');toast('Gobble wants '+orderWords()+'!');});
+
 /* ---------- serve ---------- */
 const overlay=$('overlay'),panel=$('panel');
 function openPanel(html){panel.innerHTML=html;overlay.hidden=false;panel.style.animation='none';void panel.offsetWidth;panel.style.animation='';}
 function closePanel(){overlay.hidden=true;}
 overlay.addEventListener('click',e=>{if(e.target===overlay)closePanel();});
-const STAR=`<svg viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15Z" fill="#F6B714" stroke="#3A2316" stroke-width="3" stroke-linejoin="round"/></svg>`;
 $('serveBtn').addEventListener('click',()=>{
   $('drawer').hidden=true;
   const food=S.items.filter(i=>i.room===S.room&&['food','drink'].includes(ITEMS[i.t].kind));
@@ -564,11 +605,17 @@ $('serveBtn').addEventListener('click',()=>{
   const tops=food.filter(f=>f.cream||f.spr).length;
   const chips=Object.entries(counts).map(([t,n])=>`<span class="chip">${ART[t]}×${n}</span>`).join('');
   const where=S.room==='dining'?'':` in the ${ROOMNAME[S.room]}`;
-  openPanel(`<svg class="gob dance" viewBox="0 0 200 200">${gobble()}</svg><div class="stars">${STAR+STAR+STAR}</div><h2>Dinner is served!</h2>
-    <p>Gobble gobble! ${food.length} yummy thing${food.length>1?'s':''}${where}${tops?`, and ${tops} with toppings!`:'!'}</p>
+  const ok=orderStatus().every(Boolean);let extra='';
+  if(ok){S.stars=(S.stars||0)+1;const was=orderWords();newOrder();lastGot=-1;
+    extra=`<p class="won" style="font-weight:700;color:var(--leaf)">You made Gobble's order: ${was}! +1 star</p>`;
+    setTimeout(()=>{const o=$('order');o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')},400);}
+  else{const miss=S.order.want.filter((t,i)=>!orderStatus()[i]).map(t=>ITEMS[t].name.toLowerCase());
+    extra=`<p style="font-size:16px">Gobble still wants: ${miss.join(', ')}.</p>`;}
+  openPanel(`<svg class="gob dance" viewBox="0 0 200 200">${gobble()}</svg><div class="stars">${STAR+STAR+STAR}</div><h2>${ok?'Order up!':'Dinner is served!'}</h2>
+    <p>Gobble gobble! ${food.length} yummy thing${food.length>1?'s':''}${where}${tops?`, and ${tops} with toppings!`:'!'}</p>${extra}
     <div class="menu-list">${chips}</div>
     <div class="row"><button class="big eat" data-act="eat">Eat it all!</button><button class="big keep" data-act="keep">Keep playing</button></div>`);
-  sfx('yay');speak('Dinner is served! Gobble gobble!');confetti();
+  sfx('yay');speak(ok?'Yum! That is just what I wanted! Gobble gobble!':'Dinner is served! Gobble gobble!');confetti();save();render();
 });
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='keep'){closePanel();sfx('tap');}
@@ -594,7 +641,7 @@ function openMenu(confirmReset){
   openPanel(`<svg class="gob" viewBox="0 0 200 200">${gobble()}</svg><h2>Gobble's Kitchen</h2>
     <div class="mrow"><span>Sounds and voice</span><button class="switch${S.sound?' on':''}" data-act="sound">${S.sound?'On':'Off'}</button></div>
     <div class="mrow"><span>Clear the whole house</span><button class="switch" data-act="reset">Start over</button></div>
-    <p style="font-size:15px;margin-top:12px">Drop whipped cream or sprinkles on any food. Drop food on a plate to fill it up.</p>
+    <p style="font-size:15px;margin-top:12px">Make what Gobble wants (top left), then tap Serve to earn a star. Drop whipped cream or sprinkles on any food.</p>
     <div class="row"><button class="big keep" data-act="close">Back to the game</button></div>`);
 }
 

@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="../assets/kit.js" defer></script>
 <title>Meadow Math</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,9 +30,11 @@ svg{display:block}
 
 /* top bar */
 .bar{display:flex;align-items:center;gap:8px;padding-block:8px 6px;min-height:60px}
-.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;flex:1;min-width:0;letter-spacing:.2px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:clamp(18px,5.4vw,28px);line-height:1;flex:1;min-width:0;letter-spacing:.2px}
 .brand svg{width:34px;height:34px;flex:none}
 .brand span{white-space:nowrap}
+@media (max-width:430px){.brand svg{display:none}}
+.starpill svg+svg{width:22px;height:22px;margin-left:2px}
 .brand em{font-style:normal;color:var(--coral)}
 .ibtn{width:46px;height:46px;flex:none;border-radius:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
 .ibtn svg{width:24px;height:24px}
@@ -580,11 +584,10 @@ function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
 function clearAll(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);raf=0;if(cur&&cur.stop)cur.stop()}
 
 function homeBar(){
-  $('bar').innerHTML=`<div class="brand">${SUNLOGO}<span>Meadow <em>Math</em></span></div>
+  $('bar').innerHTML=`<a class="kk-home" href="../index.html" aria-label="All games"></a><div class="brand">${SUNLOGO}<span>Meadow <em>Math</em></span></div>
     <button class="starpill" id="bStars" aria-label="Stars and stickers">${STAR()}<span id="starN">${S.stars}</span></button>
-    <button class="ibtn" id="bShelf" aria-label="Sticker shelf">${stkSVG('heart')}</button>
     <button class="ibtn" id="bSet" aria-label="Settings">${ico('gear')}</button>`;
-  $('bStars').onclick=$('bShelf').onclick=()=>{SFX.tap();openShelf()};
+  $('bStars').onclick=()=>{SFX.tap();openShelf()};
   $('bSet').onclick=()=>{SFX.tap();openSettings()};
 }
 function home(){

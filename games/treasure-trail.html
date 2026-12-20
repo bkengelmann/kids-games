@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="../assets/kit.js" defer></script>
 <title>Treasure Trail</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,7 +49,7 @@ svg{overflow:visible;display:block}
 #hub .bar{justify-content:space-between}
 .brand{line-height:.95;min-width:0}
 .brand small{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--moss)}
-.brand h1{margin:0;font-size:clamp(30px,9vw,40px);font-weight:800;color:var(--ink);white-space:nowrap;text-shadow:0 3px 0 #fff}
+.brand h1{margin:0;font-size:clamp(24px,7.4vw,40px);font-weight:800;color:var(--ink);white-space:nowrap;text-shadow:0 3px 0 #fff}
 .hubtools{display:flex;gap:8px;align-items:center}
 .hubbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;
   padding:0 max(16px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -66,6 +68,24 @@ svg{overflow:visible;display:block}
 .stop b{position:relative;font-size:21px;font-weight:800;line-height:1.05;margin-top:6px}
 .stop .lv{position:relative;display:flex;gap:2px}
 .stop .lv svg{width:20px;height:20px}
+.stops{position:relative}
+.stops::before{content:"";position:absolute;z-index:0;left:22%;right:22%;top:18%;bottom:-40px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C40 -4 60 -4 100 8 C100 40 0 40 0 62 C0 84 60 80 50 100' fill='none' stroke='%23fff' stroke-width='3' stroke-dasharray='5 5' vector-effect='non-scaling-stroke' stroke-linecap='round' style='stroke-width:6px'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.stops .stop{z-index:1}
+.chest{position:relative;z-index:1;margin-top:14px;width:100%;max-width:460px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:24px;border:3px solid var(--ink);
+  background:#FFF1C9;box-shadow:0 5px 0 var(--ink);text-align:left}
+.chest svg{width:76px;height:66px;flex:none}
+.chest b{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.chest small{display:block;font-size:15px;font-weight:700;color:var(--moss);margin-top:2px}
+.chest .prog{display:flex;gap:4px;margin-top:6px}
+.chest .prog i{width:22px;height:10px;border-radius:5px;background:#E6DCCF;border:2px solid var(--ink)}
+.chest .prog i.on{background:#F7C843}
+.chest.open{background:linear-gradient(#FFF6D8,#FFE38A)}
+.chest.open svg{animation:bob 2.4s ease-in-out infinite}
+.hubrow{display:flex;gap:10px;width:100%;max-width:460px;margin-top:16px;align-items:center}
+.hubrow .kk-home{width:66px;height:66px;border-radius:22px;box-shadow:0 5px 0 var(--ink)}
+.hubrow .kk-home svg{width:34px;height:34px}
+.hubrow .bookbtn{margin-top:0;flex:1}
 .bookbtn{margin-top:16px;width:100%;max-width:460px;min-height:66px;border-radius:24px;border:3px solid var(--ink);background:var(--cream);box-shadow:0 5px 0 var(--ink);
   display:flex;align-items:center;justify-content:center;gap:10px;font-size:23px;font-weight:800}
 .bookbtn .pill{background:var(--berry);color:#fff;border-radius:14px;padding:0 10px;font-size:19px}
@@ -139,7 +159,7 @@ svg{overflow:visible;display:block}
 .groups{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .grp{display:grid;grid-template-columns:repeat(5,auto);gap:2px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px}
 .plus{font-size:40px;font-weight:800}
-.it{position:relative;font-size:min(8vw,32px);line-height:1;width:1.25em;height:1.25em;display:grid;place-items:center;border-radius:50%}
+.it{position:relative;font-size:min(8vw,32px);line-height:1;width:1.4em;height:1.4em;display:grid;place-items:center;border-radius:50%}
 .it.gone{opacity:.35}
 .it.gone::after{content:"";position:absolute;inset:6% ;background:linear-gradient(45deg,transparent 44%,var(--berry) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--berry) 44% 56%,transparent 56%)}
 .it .n{position:absolute;right:-3px;top:-6px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;border-radius:9px;min-width:18px;height:18px;line-height:18px;text-align:center}
@@ -162,8 +182,9 @@ svg{overflow:visible;display:block}
 .btns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .btns .big{flex:1;min-width:130px}
 .stk{border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 rgba(59,42,32,.35);display:grid;place-items:center;line-height:1}
-.book{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.book .stk{width:100%;aspect-ratio:1;font-size:min(9vw,40px)}
+.book{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.book .stk{width:100%;aspect-ratio:1;font-size:min(6.4vw,32px)}
+#bookClose{position:sticky;bottom:0}
 .book .stk.empty{background:transparent;border:3px dashed #BFAF9E;box-shadow:none;color:#BFAF9E;font-size:26px;font-weight:800}
 .book .stk.wig{animation:tilt .5s ease}
 .linkbtn{font-size:17px;font-weight:700;color:#7a6556;text-decoration:underline;margin-top:8px;min-height:44px;padding:0 10px}
@@ -189,7 +210,11 @@ svg{overflow:visible;display:block}
   <div class="hubbody">
     <div class="friends" id="friends"></div>
     <div class="stops" id="stops"></div>
-    <button class="bookbtn" id="bookBtn"><span class="em">📒</span> My stickers <span class="pill" id="bookCount">0</span></button>
+    <button class="chest" id="chest"></button>
+    <div class="hubrow">
+      <a class="kk-home" href="../index.html" aria-label="All games"></a>
+      <button class="bookbtn" id="bookBtn"><span class="em">📒</span> My stickers <span class="pill" id="bookCount">0</span></button>
+    </div>
   </div>
 </section>
 
@@ -289,7 +314,7 @@ const ACT={
   clock:{n:'Clock Tower',host:'hazel',col:'#57C28E',em:'⏰'},
   math:{n:'Berry Patch',host:'maple',col:'#F28A3A',em:'🍓'}
 };
-const STICKERS=['⭐','🌈','🍦','🚀','🎈','🦋','🌻','🍩','🐢','🎸','🏰','🐙','🍉','🦖','🌙','🎁','🐝','🍭','🚂','🧁','👑','🐳','🍕','🎨'];
+const STICKERS=['💎','⭐','🌈','🍦','🚀','🎈','🦋','🌻','🍩','🐢','🎸','🏰','🐙','🍉','🦖','🌙','🎁','🐝','🍭','🚂','🧁','👑','🐳','🍕','🎨'];
 function fresh(){return{v:1,stars:0,stickers:[],lvl:{word:1,phon:1,clock:1,math:1},rounds:{word:0,phon:0,clock:0,math:0},sound:true}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){const f=fresh();return Object.assign(f,s,{lvl:Object.assign(f.lvl,s.lvl||{}),rounds:Object.assign(f.rounds,s.rounds||{}),stickers:Array.isArray(s.stickers)?s.stickers:[]})}}catch(e){}return fresh()}
 let S=load();
@@ -389,12 +414,32 @@ function flyStar(el){const tgt=$('playStars');if(!el||!tgt)return;const a=el.get
 /* ---------- hub ---------- */
 function starsUI(bump){['hubStars','playStars'].forEach(id=>{const e=$(id);e.innerHTML=STAR()+S.stars;if(bump){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}})}
 function soundUI(){$('soundBtn').innerHTML=S.sound?ICON.spk:ICON.mute;$('soundBtn').setAttribute('aria-pressed',S.sound)}
+function chestSVG(open){
+  const lid=open?'<path d="M10 30 L18 6 H82 L90 30 Z" fill="#C9772E" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round" transform="rotate(-14 10 30) translate(-2 -10)"/>'
+    :'<path d="M8 34 Q8 12 30 12 H70 Q92 12 92 34 Z" fill="#C9772E" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round"/><path d="M8 34 H92" stroke="#3B2A20" stroke-width="3"/><rect x="42" y="26" width="16" height="16" rx="4" fill="#F7C843" stroke="#3B2A20" stroke-width="3"/>';
+  const gold=open?'<g stroke="#3B2A20" stroke-width="2"><circle cx="32" cy="34" r="8" fill="#F7C843"/><circle cx="50" cy="30" r="9" fill="#FFD95A"/><circle cx="68" cy="34" r="8" fill="#F7C843"/><path d="M44 22 L50 12 L56 22 Z" fill="#7FC4F2"/></g><g fill="#fff"><circle cx="30" cy="31" r="2"/><circle cx="48" cy="27" r="2"/></g>':'';
+  return `<svg viewBox="0 0 100 88">${gold}<rect x="8" y="34" width="84" height="46" rx="6" fill="#A85F22" stroke="#3B2A20" stroke-width="3"/><path d="M8 50 H92" stroke="#7A4216" stroke-width="3"/><rect x="40" y="34" width="20" height="46" fill="#F2B84B" stroke="#3B2A20" stroke-width="3"/>${lid}</svg>`;
+}
+function trailDone(){return ACTS.every(a=>S.lvl[a]>=3)}
+function renderChest(){
+  const c=$('chest'),open=!!S.treasure,steps=ACTS.reduce((n,a)=>n+Math.min(2,S.lvl[a]-1),0);
+  c.classList.toggle('open',open);
+  c.innerHTML=chestSVG(open)+(open?`<span><b>Treasure found!</b><small>Tap the chest to see it sparkle.</small></span>`
+    :`<span><b>Treasure chest</b><small>Get 3 stars at every stop to open it!</small><span class="prog">${Array.from({length:8},(_,i)=>`<i class="${i<steps?'on':''}"></i>`).join('')}</span></span>`);
+}
+function openTreasure(first){
+  confetti();snd('fan');
+  if(first){S.treasure=1;S.stars+=10;if(!S.stickers.includes('💎'))S.stickers.push('💎');save();starsUI(true);say('You found the treasure! Hooray!')}
+  else say('Treasure!');
+  renderChest();$('bookCount').textContent=S.stickers.length+' / '+STICKERS.length;
+}
 function renderHub(){
   $('friends').innerHTML=['hazel','pip','otto','maple'].map(id=>`<div class="f">${buddy(id)}</div>`).join('');
   $('stops').innerHTML=ACTS.map(a=>{const d=ACT[a],lv=S.lvl[a];
     return `<button class="stop" data-act="${a}" style="--c:${d.col}" aria-label="${d.n}, level ${lv}"><span class="badge">${d.em}</span><span class="face">${buddy(d.host,'24 -6 152 152')}</span><b>${d.n}</b><span class="lv">${[1,2,3].map(i=>STAR(i<=lv?'#F7C843':'#E6DCCF')).join('')}</span></button>`}).join('');
   $('bookCount').textContent=S.stickers.length+' / '+STICKERS.length;
-  starsUI();soundUI();
+  starsUI();soundUI();renderChest();
+  if(trailDone()&&!S.treasure)setTimeout(()=>openTreasure(true),500);
 }
 function show(id){['hub','play'].forEach(s=>$(s).hidden=s!==id);$(id).classList.remove('in');void $(id).offsetWidth;$(id).classList.add('in')}
 
@@ -509,7 +554,7 @@ function win(el){
 function endRound(){
   const act=R.act;S.rounds[act]++;
   let lvUp=false;if(R.miss<=4&&S.lvl[act]<3){S.lvl[act]++;lvUp=true}
-  const left=STICKERS.filter(s=>!S.stickers.includes(s));let st=null;
+  const left=STICKERS.filter(s=>s!=='💎'&&!S.stickers.includes(s));let st=null;
   if(left.length){st=pick(left);S.stickers.push(st)}
   S.stars+=3;save();starsUI(true);snd('fan');confetti();
   say(st?'Hooray! You got a new sticker!':'Hooray! You did it!');
@@ -540,6 +585,7 @@ $('homeBtn').innerHTML=ICON.home;$('homeBtn').onclick=goHome;
 $('hearBtn').innerHTML=ICON.spk;$('hearBtn').onclick=e=>{e.stopPropagation();prompt()};
 $('soundBtn').onclick=()=>{S.sound=!S.sound;save();soundUI();if(S.sound){snd('pop');say('Sound on!')}else{try{speechSynthesis.cancel()}catch(e){}}};
 $('bookBtn').onclick=openBook;
+$('chest').onclick=()=>{if(S.treasure)openTreasure(false);else{snd('pop');const need=ACTS.filter(a=>S.lvl[a]<3).map(a=>ACT[a].n);say('Get three stars at '+need.join(', ')+' to open the treasure!')}};
 $('bookClose').onclick=()=>{$('bookVeil').hidden=true;snd('pop')};
 $('resetBtn').onclick=()=>{$('resetVeil').hidden=false};
 $('noReset').onclick=()=>{$('resetVeil').hidden=true};

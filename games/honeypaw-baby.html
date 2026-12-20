@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="../assets/kit.css">
+<script src="../assets/kit.js" defer></script>
 <title>Honeypaw Baby Party</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,8 +35,9 @@ button:focus-visible{outline:4px solid var(--lemon);outline-offset:2px}
 .top{display:flex;align-items:center;gap:8px;background:var(--plum);color:#fff;z-index:5;
   padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .ttl{flex:1;min-width:0;line-height:1.05}
-.ttl h1{margin:0;font-size:clamp(20px,6vw,27px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttl .sub{display:block;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#E3D6FF}
+.ttl h1{margin:0;font-size:clamp(18px,5.4vw,27px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kk-home[hidden]{display:none}
+.ttl .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#E3D6FF}
 .stars{display:flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 8px;border-radius:22px;border:3px solid #fff;background:var(--lemon);color:var(--ink);font-size:20px;font-weight:700;flex:none}
 .stars svg{width:24px;height:24px}
 .stars.bump{animation:bump .45s ease}
@@ -144,6 +147,7 @@ button:focus-visible{outline:4px solid var(--lemon);outline-offset:2px}
 
 <div id="app">
   <header class="top">
+    <a class="kk-home kk-sm" id="kkHome" href="../index.html" aria-label="All games"></a>
     <button class="iconbtn" id="homeBtn" aria-label="Home" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
     </button>
@@ -442,11 +446,11 @@ function balloon(x,y,c,act,cls,i){return `<g transform="translate(${x} ${y})" ${
 /* ---------- screens ---------- */
 let screen='title', sub={};
 const TITLES={title:['The Honeypaw family','Welcome, Baby!'],count:['Mama Maple is having a baby','How many babies?'],pick:['Pick the baby','Boy or girl?'],
-  hospital:['Sunny Hill Hospital','Meet the baby'],home:['The Honeypaw house','What should we do?'],dress:['Dress up','Dress the baby'],
-  room:['Make it cozy','Baby\'s room'],door:['Knock knock','Who\'s at the door?'],party:['Hooray!','Welcome party'],photo:['Say cheese!','Family photo'],grow:['Grow up fast','Superstar time'],studio:['Glam photo studio','Strike a pose!'],notebook:['Song notebook','Write a song'],concert:['Live on stage','Big concert']};
+  hospital:['Sunny Hill Hospital','Meet the baby'],home:['The Honeypaw house','What to do?'],dress:['Dress up','Dress the baby'],
+  room:['Make it cozy','Baby\'s room'],door:['Who\'s at the door?','Knock knock!'],party:['Hooray!','Welcome party'],photo:['Say cheese!','Family photo'],grow:['Grow up fast','Superstar time'],studio:['Glam photo studio','Strike a pose!'],notebook:['Song notebook','Write a song'],concert:['Live on stage','Big concert']};
 function go(name,opts){ music(false); if(typeof stopRap==='function') stopRap(); try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}
   if(typeof closeModal==='function') closeModal(); screen=name; sub=opts||{}; const t=TITLES[name]; $('#sub').textContent=t[0]; $('#ttl').textContent=t[1];
-  $('#homeBtn').hidden=(name==='title'||name==='count'||name==='pick'||(name==='hospital'&&!S.born));
+  $('#homeBtn').hidden=(name==='title'||name==='home'||name==='count'||name==='pick'||(name==='hospital'&&!S.born));$('#kkHome').hidden=!(name==='title'||name==='home');
   panel.classList.toggle('tall',['pick','notebook','studio','dress'].includes(name));
   render(); stage.scrollTop=0; panel.scrollTop=0; }
 function render(){ const f=R[screen]; f(); updStars(); }

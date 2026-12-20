@@ -1,0 +1,11 @@
+/* Shared bits for every kids' game: no double-tap zoom, and the round "all games" button. */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+.kk-home{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:#fff;border:3px solid #3b2a1e;box-shadow:0 3px 0 #3b2a1e;color:#3b2a1e;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;position:relative}
+.kk-home svg{width:26px;height:26px;display:block}
+.kk-home:active{transform:translateY(3px);box-shadow:0 0 0 #3b2a1e}
+.kk-home:focus-visible{outline:4px solid #f3b21b;outline-offset:2px}
+.kk-home.kk-sm{width:40px;height:40px}
+.kk-home.kk-sm svg{width:22px;height:22px}
+.kk-home[hidden]{display:none!important}
